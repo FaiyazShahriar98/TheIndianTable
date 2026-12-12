@@ -8,6 +8,7 @@ import { track } from '../lib/analytics'
 import { BookBtn, Headline, Journey, OrderBtn, CountUp, BgPhoto, Photo, Placeholder, Plate, SplitCTA, TableCards, spotMove } from '../components/ui'
 import { Snowfall, SnowCap, SeatingTimes, WreathPlate } from '../components/Christmas'
 import { FULL_SEATINGS, XMAS } from '../data/christmas'
+import { HygieneBand } from '../components/HygieneRating'
 
 const WHY = [
   ['One clear price', 'Know what your complete feast costs before you sit down.'],
@@ -68,6 +69,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 1.2 Food hygiene rating */}
+      <HygieneBand />
 
       {/* 1.5 Christmas */}
       <section className="xmas on-dark grain relative isolate overflow-hidden">

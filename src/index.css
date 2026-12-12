@@ -197,3 +197,8 @@
 .xmas-red input[type='checkbox'] { accent-color: #D6AF5C; }
 /* A string of bulbs repeated along the top of a section. */
 .xmas-lights { position: absolute; top: 0; left: 0; right: 0; height: 56px; pointer-events: none; background: url('/xmas/lights.png') repeat-x center top / auto 56px; opacity: 0.95; }
+
+/* Food hygiene badge: a diagonal glint that sweeps across the "5" a couple of times after it appears. */
+.hyg-shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .45) 50%, transparent 65%); transform: translateX(-120%); animation: hyg-shine 3.2s ease-in-out 1.6s 2 forwards; pointer-events: none; }
+@keyframes hyg-shine { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .hyg-shine { display: none; } }

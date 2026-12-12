@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import HygieneRating from './HygieneRating'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, m } from '../lib/motion'
 import { useScroll, useSpring } from 'framer-motion'
@@ -128,6 +129,7 @@ function Footer() {
           <p className="mt-4 text-page/80">{SITE.address}</p>
           <p className="mt-2"><a href={SITE.phoneHref} className="font-bold underline-offset-4 hover:underline" onClick={() => track('phone_click')}>{SITE.phone}</a></p>
           <p className="mt-2 text-page/80">{SITE.website}</p>
+          <HygieneRating className="mt-5" />
           <p className="mt-4 text-small font-semibold"><span className={`mr-2 inline-block h-2 w-2 rounded-full ${open ? 'bg-success' : 'bg-gold'}`} />{open ? 'Open now' : 'Currently closed'}</p>
         </div>
         <div>
