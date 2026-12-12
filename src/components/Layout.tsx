@@ -40,7 +40,13 @@ function Header() {
   const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 30, mass: 0.2 })
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
-  useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
+  // Lock scroll on <html>, not <body>: html already has overflow-x:clip, so overflow:hidden on body would stop
+  // propagating to the viewport, make body its own scroller, reset the page to the top and detach the sticky header.
+  useEffect(() => {
+    const el = document.documentElement
+    el.style.overflow = open ? 'hidden' : ''
+    return () => { el.style.overflow = '' }
+  }, [open])
   useEffect(() => {
     if (!open) return
     const f = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
