@@ -8,51 +8,30 @@ const STARS = [0, 1, 2, 3, 4]
 
 export function HygieneBand() {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-15% 0px' })
+  const inView = useInView(ref, { once: true, margin: '-10% 0px' })
   const reduce = useReducedMotion()
   const go = inView || !!reduce
-  const t = (d: number) => (reduce ? { duration: 0 } : { duration: 0.6, delay: d, ease: [0.22, 1, 0.36, 1] as const })
 
   return (
     <section aria-label="Food hygiene rating" className="border-y border-line bg-sunken">
-      <div ref={ref} className="wrap flex flex-col items-center gap-5 py-8 text-center sm:flex-row sm:justify-center sm:gap-8 sm:py-10 sm:text-left">
-        <div role="img" aria-label="Food Hygiene Rating: 5 out of 5, Very Good" className="relative h-28 w-28 shrink-0">
-          <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
-            <circle cx="60" cy="60" r="54" fill="none" stroke="rgb(var(--brand) / 0.12)" strokeWidth="6" />
-            <m.circle
-              cx="60" cy="60" r="54" fill="none" stroke="rgb(var(--gold))" strokeWidth="6" strokeLinecap="round"
-              pathLength={1} strokeDasharray={1}
-              initial={{ strokeDashoffset: reduce ? 0 : 1 }}
-              animate={{ strokeDashoffset: go ? 0 : 1 }}
-              transition={reduce ? { duration: 0 } : { duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </svg>
-          <m.div
-            aria-hidden="true"
-            initial={{ scale: reduce ? 1 : 0.6, opacity: reduce ? 1 : 0 }}
-            animate={go ? { scale: 1, opacity: 1 } : {}}
-            transition={t(0.3)}
-            className="absolute inset-[14px] flex items-center justify-center overflow-hidden rounded-full bg-brand font-display text-[3rem] font-bold leading-none text-gold shadow-lg"
-          >
-            5
-            {!reduce && <span className="hyg-shine" />}
-          </m.div>
-        </div>
-        <div>
-          <p className="eyebrow mb-1">Food Hygiene Rating</p>
-          <div aria-hidden="true" className="flex justify-center gap-1 text-title leading-none text-gold sm:justify-start">
-            {STARS.map(i => (
-              <m.span
-                key={i}
-                initial={{ opacity: reduce ? 1 : 0, scale: reduce ? 1 : 0.2, rotate: reduce ? 0 : -40 }}
-                animate={go ? { opacity: 1, scale: 1, rotate: 0 } : {}}
-                transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 14, delay: 0.5 + i * 0.12 }}
-              >★</m.span>
-            ))}
-          </div>
-          <p className="mt-2 font-display text-head font-semibold text-brand">5 - Very Good</p>
-          <p className="text-small text-ink/75">The highest food hygiene rating, so you can relax and enjoy your meal.</p>
-        </div>
+      <div
+        ref={ref}
+        role="img"
+        aria-label="Food Hygiene Rating: 5 out of 5, Very Good"
+        className="wrap flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3.5"
+      >
+        <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand font-display text-lead font-bold leading-none text-gold">5</span>
+        <span aria-hidden="true" className="text-small font-bold uppercase tracking-[0.14em] text-brand">Food Hygiene Rating</span>
+        <span aria-hidden="true" className="flex gap-0.5 text-lead leading-none text-gold">
+          {STARS.map(i => (
+            <m.span
+              key={i}
+              initial={{ opacity: reduce ? 1 : 0, scale: reduce ? 1 : 0.2 }}
+              animate={go ? { opacity: 1, scale: 1 } : {}}
+              transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 14, delay: 0.15 + i * 0.1 }}
+            >★</m.span>
+          ))}
+        </span>
       </div>
     </section>
   )
