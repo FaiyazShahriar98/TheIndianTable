@@ -153,7 +153,6 @@ function Footer() {
             <li><Link className="hover:text-gold" to="/privacy">Privacy</Link></li>
             <li><Link className="hover:text-gold" to="/terms">Terms</Link></li>
             <li><button className="hover:text-gold" onClick={openCookiePrefs}>Cookie Preferences</button></li>
-            <li>{SITE.INSTAGRAM_URL ? <a className="hover:text-gold" href={SITE.INSTAGRAM_URL} rel="noopener">Instagram</a> : <span className="text-page/50">Instagram (link to be verified)</span>}</li>
           </ul>
         </div>
       </div>
