@@ -6,7 +6,6 @@ import { useScroll, useSpring } from 'framer-motion'
 import { SITE, openStatus } from '../config'
 import { track } from '../lib/analytics'
 import CookieBanner, { openCookiePrefs } from './CookieBanner'
-import ChristmasPopup from './ChristmasPopup'
 
 // Exact uploaded bowl-and-table icon (public/Justlogo.jpg), not redrawn, paired with a live-set wordmark
 // in the brand display face. The wordmark steps down to a smaller size on phones (still next to the
@@ -170,31 +169,17 @@ function Footer() {
 /** Persistent two-button bar on mobile. Both Book and Order go to external providers now, so there's
  *  no in-app form left for it to cover -- shows on every page. */
 function MobileBar() {
-  // On /christmas the bar matches the page's red/gold theme, and BOOK jumps to the Christmas form on
-  // the page itself rather than sending people off to the regular external booking.
-  const xmas = useLocation().pathname === '/christmas'
   return (
-    <div className={`fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t p-4 lg:hidden ${xmas ? 'border-[#E2BF6A]/40 bg-[#4D0810]' : 'border-line bg-page'}`} style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
-      {xmas
-        ? <a href="#christmas-form" onClick={() => track('book_start', { from: 'bar-christmas' })} className="btn border border-[#E2BF6A]/70 bg-[#C8102E] text-white">BOOK</a>
-        : <a href={SITE.BOOKING_URL} onClick={() => track('book_start', { from: 'bar' })} className="btn-primary">BOOK</a>}
-      <a href={SITE.ORDER_URL} onClick={() => track('order_start', { from: 'bar' })} className={xmas ? 'btn border border-[#E2BF6A] text-[#F3D68F]' : 'btn-outline'}>ORDER</a>
+    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-line bg-page p-4 lg:hidden" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+      <a href={SITE.BOOKING_URL} onClick={() => track('book_start', { from: 'bar' })} className="btn-primary">BOOK</a>
+      <a href={SITE.ORDER_URL} onClick={() => track('order_start', { from: 'bar' })} className="btn-outline">ORDER</a>
     </div>
   )
 }
 
 export default function Layout() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    if (!hash) { window.scrollTo(0, 0); return }
-    // Anchor links (e.g. /christmas#christmas-menus): the page is lazy-loaded, so wait for the target to exist.
-    let tries = 0
-    const t = window.setInterval(() => {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
-      if (el || ++tries > 40) { window.clearInterval(t); el?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' }) }
-    }, 50)
-    return () => window.clearInterval(t)
-  }, [pathname, hash])
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-btn focus:bg-gold focus:px-4 focus:py-4 focus:font-bold">Skip to content</a>
@@ -203,7 +188,6 @@ export default function Layout() {
       <Footer />
       <MobileBar />
       <CookieBanner />
-      <ChristmasPopup />
     </>
   )
 }
