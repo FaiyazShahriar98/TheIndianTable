@@ -81,7 +81,7 @@ export function Journey({ dark = false }: { dark?: boolean }) {
 }
 
 /** Pauses any ambient CSS animation inside while the element is off-screen. */
-function usePauseOffscreen<T extends HTMLElement>() {
+export function usePauseOffscreen<T extends HTMLElement>() {
   const ref = useRef<T>(null)
   useEffect(() => {
     const el = ref.current
@@ -125,8 +125,8 @@ export function Steam() {
 }
 
 /** Circular "plate" photo that rocks a few degrees clockwise then back, like a wok being worked. */
-export function Plate({ k, src, alt, w = 600, dir = 'cw', steam = false, priority = false, className = '' }: {
-  k?: PhotoKey; src?: string; alt: string; w?: number; dir?: 'cw' | 'ccw'; steam?: boolean; priority?: boolean; className?: string
+export function Plate({ k, src, alt, w = 600, dir = 'cw', zoom = true, steam = false, priority = false, className = '' }: {
+  k?: PhotoKey; src?: string; alt: string; w?: number; dir?: 'cw' | 'ccw'; /** false for a photo that is already round, so its edge isn't cropped */ zoom?: boolean; steam?: boolean; priority?: boolean; className?: string
 }) {
   const ref = usePauseOffscreen<HTMLDivElement>()
   return (
@@ -134,7 +134,7 @@ export function Plate({ k, src, alt, w = 600, dir = 'cw', steam = false, priorit
       <span aria-hidden="true" className="spin-slow absolute -inset-4 rounded-full border border-dashed border-gold/50" />
       <span aria-hidden="true" className="absolute -inset-2 rounded-full border border-gold/60" />
       <div className="relative h-full w-full overflow-hidden rounded-full bg-sunken">
-        <div className={`h-full w-full ${dir === 'cw' ? 'rock' : 'rock rock-rev'}`}>
+        <div className={`h-full w-full ${!zoom ? 'rock-flat' : dir === 'cw' ? 'rock' : 'rock rock-rev'}`}>
           <Photo k={k} src={src} w={w} ratio="1/1" alt={alt} priority={priority} />
         </div>
       </div>

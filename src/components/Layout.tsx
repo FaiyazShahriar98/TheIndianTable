@@ -6,6 +6,8 @@ import { useScroll, useSpring } from 'framer-motion'
 import { SITE, openStatus } from '../config'
 import { track } from '../lib/analytics'
 import CookieBanner, { openCookiePrefs } from './CookieBanner'
+import NyePopup from './NyePopup'
+import { nyeLive } from '../data/nye'
 
 // Exact uploaded bowl-and-table icon (public/Justlogo.jpg), not redrawn, paired with a live-set wordmark
 // in the brand display face. The wordmark steps down to a smaller size on phones (still next to the
@@ -169,9 +171,11 @@ function Footer() {
 /** Persistent two-button bar on mobile. Both Book and Order go to external providers now, so there's
  *  no in-app form left for it to cover -- shows on every page. */
 function MobileBar() {
+  // On the New Year's Eve page, BOOK jumps to that page's own form rather than the regular external booking.
+  const nye = useLocation().pathname === '/new-years-eve' && nyeLive()
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-line bg-page p-4 lg:hidden" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
-      <a href={SITE.BOOKING_URL} onClick={() => track('book_start', { from: 'bar' })} className="btn-primary">BOOK</a>
+      <a href={nye ? '#nye-form' : SITE.BOOKING_URL} onClick={() => track('book_start', { from: nye ? 'bar-nye' : 'bar' })} className="btn-primary">BOOK</a>
       <a href={SITE.ORDER_URL} onClick={() => track('order_start', { from: 'bar' })} className="btn-outline">ORDER</a>
     </div>
   )
@@ -188,6 +192,7 @@ export default function Layout() {
       <Footer />
       <MobileBar />
       <CookieBanner />
+      <NyePopup />
     </>
   )
 }

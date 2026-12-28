@@ -115,3 +115,49 @@
 @keyframes blink { 50% { opacity: 0; } }
 .caret { animation: blink 0.9s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none !important; } }
+
+/* Rocking for a photo that is already round (hero plate): no zoom, so its edge is not cropped. */
+@keyframes rock-flat { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.rock-flat { animation: rock-flat 9s ease-in-out infinite alternate; will-change: transform; }
+[data-paused='true'] .rock-flat { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .rock-flat { animation: none !important; } }
+
+/* ---- New Year's Eve (seasonal). Scoped to .nye so the shared .card/.field/.btn-* primitives are only re-tinted inside it. ---- */
+.nye { background: radial-gradient(120% 80% at 50% 0%, #12382E 0%, #0A211D 50%, #050E14 100%); color: #F6F1E6; }
+.nye .on-dark { background: transparent; }
+.nye .eyebrow { color: #E2BF6A; }
+.nye h1, .nye h2, .nye h3 { color: #fff; }
+.nye .card { border-color: rgb(214 175 92 / 0.55); background: rgb(0 0 0 / 0.28); }
+.nye .field { border-color: rgb(214 175 92 / 0.65); }
+.nye .label { color: rgb(255 255 255 / 0.92); }
+.nye .btn-primary { background: linear-gradient(180deg, #F3D68F, #D6AF5C); color: #0A211D; border: 1px solid #F3D68F; box-shadow: 0 6px 18px rgb(0 0 0 / 0.35); }
+.nye .btn-primary:hover { background: linear-gradient(180deg, #F8E0A4, #E2BF6A); }
+.nye .btn-outline { border-color: #D6AF5C; color: #F3D68F; }
+.nye .btn-outline:hover { background: #D6AF5C; color: #0A211D; }
+.nye input[type='checkbox'] { accent-color: #D6AF5C; }
+
+/* Arrival-time chips: native radio, styled through its label. */
+.nye-choice { position: relative; display: block; cursor: pointer; border-radius: 12px; border: 1px solid rgb(214 175 92 / 0.65); padding: 10px 4px; text-align: center; font-weight: 700; }
+.nye-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.nye-choice:has(input:checked) { background: linear-gradient(180deg, #F3D68F, #D6AF5C); color: #0A211D; }
+.nye-choice:has(input:disabled) { cursor: not-allowed; opacity: 0.45; border-style: dashed; }
+.nye-choice:has(input:focus-visible) { outline: 3px solid #F3D68F; outline-offset: 2px; }
+
+/* Hero button: midnight with a slow gold glow, so it can't be mistaken for the regular booking button. */
+@keyframes nye-glow { 50% { box-shadow: 0 0 0 1px rgb(243 214 143 / 0.6), 0 0 28px rgb(243 214 143 / 0.55); } }
+.btn-nye { @apply btn text-white; background: linear-gradient(135deg, #1B2A5E, #0A1230); border: 1px solid #F3D68F; box-shadow: 0 0 0 1px rgb(243 214 143 / 0.3), 0 6px 18px rgb(0 0 0 / 0.4); animation: nye-glow 2.6s ease-in-out infinite; }
+.btn-nye:hover { background: linear-gradient(135deg, #263A7C, #121D48); }
+
+/* Fireworks: each burst grows out of its centre and fades. Transform and opacity only. */
+@keyframes burst { 0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0; } 12% { opacity: 0.9; } 55% { opacity: 0.55; } 75%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+.fireworks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.burst { position: absolute; opacity: 0; animation: burst 4.2s cubic-bezier(0.15, 0.7, 0.3, 1) var(--delay, 0s) infinite; }
+[data-paused='true'] .burst { animation-play-state: paused; }
+.nye-pop { animation: nye-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes nye-pop { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .burst { animation: none !important; opacity: 0.25; transform: translate(-50%, -50%); }
+  .btn-nye, .nye-pop { animation: none !important; }
+}
+
+.nye .err { color: #FFB4AB; }

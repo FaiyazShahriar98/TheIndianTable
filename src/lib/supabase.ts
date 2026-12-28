@@ -9,6 +9,7 @@ export type BookingInput = {
   highchairs: number; occasion: string; notes: string
   marketing_consent: boolean
   table: string // classic | signature | grand | family | alacarte | "" (not sure yet)
+  table_selections?: string // readable breakdown for event bookings, e.g. "Adult × 2, Child (4–11) × 1"
   children: number
   website?: string // honeypot, must stay empty
 }
@@ -34,10 +35,10 @@ export async function submitBooking(b: BookingInput): Promise<{ ok: boolean; dem
     marketing_consent: b.marketing_consent,
   }
   try {
-    let res = await post('bookings', { ...base, table_pref: b.table || null, children: b.children })
+    let res = await post('bookings', { ...base, table_pref: b.table || null, children: b.children, ...(b.table_selections && { table_selections: b.table_selections }) })
     if (res.status === 400) {
-      // Database not migrated yet (no table_pref/children columns): keep the booking, carry the choice in the notes.
-      const extra = [b.table && `Interested in: ${b.table}`, b.children > 0 && `children: ${b.children}`].filter(Boolean).join(', ')
+      // Database not migrated yet (no table_pref/children/table_selections columns): keep the booking, carry the choice in the notes.
+      const extra = [b.table_selections, b.table && `Interested in: ${b.table}`, b.children > 0 && `children: ${b.children}`].filter(Boolean).join(', ')
       res = await post('bookings', { ...base, notes: [extra && `[${extra}]`, base.notes].filter(Boolean).join(' ') || null })
     }
     if (!res.ok) return { ok: false, error: 'We could not save your booking just now.' }

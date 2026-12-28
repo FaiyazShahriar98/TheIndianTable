@@ -7,6 +7,8 @@ import { track } from '../lib/analytics'
 // import Reviews from '../components/Reviews'
 import { BookBtn, Headline, Journey, OrderBtn, CountUp, BgPhoto, Photo, Placeholder, Plate, SplitCTA, TableCards, spotMove } from '../components/ui'
 import { HygieneBand } from '../components/HygieneRating'
+import { Countdown, Fireworks } from '../components/NewYear'
+import { money, NYE, NYE_PACKAGES, NYE_SMALL_PRINT, nyeLive } from '../data/nye'
 
 const WHY = [
   ['One clear price', 'Know what your complete feast costs before you sit down.'],
@@ -19,6 +21,8 @@ export default function Home() {
   useSEO('Family Indian Restaurant in Higher Walton, Preston', 'A complete Indian feast. One clear price. Freshly cooked and served to your table in Higher Walton, Preston. Book a table or order takeaway.')
   const reduce = useReducedMotion()
   const open = openStatus()
+  const nye = nyeLive()
+  const [adult, child, family] = NYE_PACKAGES
 
   return (
     <>
@@ -37,6 +41,14 @@ export default function Home() {
               <BookBtn light from="hero" />
               <OrderBtn light label="Order Takeaway" from="hero" />
             </div>
+            {nye && (
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <Link to="/new-years-eve" onClick={() => track('book_start', { from: 'hero-nye' })} className="btn-nye !px-7 font-display !text-lead">
+                  <span aria-hidden="true" className="mr-2 text-gold">✦</span> Book New Year's Eve
+                </Link>
+                <span className="text-micro font-bold uppercase tracking-[0.18em] text-gold">31 December only</span>
+              </div>
+            )}
             <p className="mt-8 text-small font-semibold text-page/80">
               {['Classic Table', 'Signature Table', 'Grand Table', 'Family Table', 'Little Table'].map((t, i) => (
                 <span key={t}>{i > 0 && <span className="mx-2 text-gold">|</span>}{t}</span>
@@ -44,13 +56,38 @@ export default function Home() {
             </p>
           </div>
           <div className="mt-16 lg:col-span-5 lg:mt-0">
-            <Plate src="/feast-spread.webp" w={640} dir="cw" priority alt="Round sharing table of curries, naan, rice, salad and raita" />
+            <Plate src="/feast-bowls.webp" w={640} zoom={false} priority alt="Balti dishes of curry and dal served to share on a wooden table" />
           </div>
         </div>
       </section>
 
       {/* 1.2 Food hygiene rating */}
       <HygieneBand />
+
+      {/* 1.5 New Year's Eve -- hides itself after the 31st */}
+      {nye && (
+        <section className="nye on-dark relative isolate overflow-hidden">
+          <Fireworks />
+          <div className="wrap relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-2">
+            <Reveal className="text-center lg:text-left">
+              <p className="eyebrow mb-3">New Year's Eve • 31 December</p>
+              <Headline>{NYE.title}</Headline>
+              <p className="mt-4 font-display text-price font-bold leading-none text-[#F3D68F]" style={{ fontVariantNumeric: 'lining-nums' }}>{money(adult.price)} <span className="font-sans text-small font-bold uppercase tracking-[0.18em] text-page">per adult</span></p>
+              <p className="mt-3 text-page/90">Choose from our à la carte: poppadoms and chutney, starter, main, side and dessert.</p>
+              <p className="mt-2 text-small font-bold text-page">Children {money(child.price)} (ages 4–11) <span className="mx-1 text-gold">•</span> {family.label} {money(family.price)}</p>
+              <p className="mt-1 text-small text-page/70">{NYE_SMALL_PRINT}</p>
+              <Countdown className="mt-5" />
+              <div className="mt-6 flex flex-wrap justify-center gap-4 lg:justify-start">
+                <Link to="/new-years-eve" onClick={() => track('book_start', { from: 'home-nye' })} className="btn-primary">Book your table</Link>
+                <a href={SITE.phoneHref} onClick={() => track('phone_click', { from: 'home-nye' })} className="btn-outline">Call {SITE.phone}</a>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <img src="/nye-feast.webp" alt="Balti dishes of curry and bowls of rice served to share" width={1122} height={572} loading="lazy" decoding="async" className="w-full rounded-card border-2 border-[#D6AF5C] shadow-2xl" />
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* 2 Intent row */}
       <section className="section pb-0 md:pb-0">
