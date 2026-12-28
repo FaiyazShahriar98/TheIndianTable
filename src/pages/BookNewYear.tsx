@@ -4,7 +4,7 @@ import { SITE } from '../config'
 import { useSEO } from '../lib/seo'
 import { track } from '../lib/analytics'
 import { submitBooking, type BookingInput } from '../lib/supabase'
-import { Countdown, Fireworks } from '../components/NewYear'
+import { Countdown, Fireworks, PartySides } from '../components/NewYear'
 import { money, NYE, NYE_COURSES, NYE_PACKAGES, NYE_SMALL_PRINT, nyeLive, timePassed, type NyePackageId } from '../data/nye'
 
 type Errors = Partial<Record<'name' | 'phone' | 'email' | 'time' | 'cart' | 'deposit', string>>
@@ -133,7 +133,8 @@ export default function BookNewYear() {
         </div>
       </section>
 
-      <section id="nye-form" className="on-dark relative isolate scroll-mt-20 overflow-hidden border-t border-gold/30 py-10 md:py-14">
+      <section id="nye-form" className="on-dark nye-party relative isolate scroll-mt-16 overflow-clip border-t border-gold/30 pb-10 pt-44 md:pb-14 lg:pt-14">
+        <PartySides />
         <Fireworks count={2} />
         {!live ? (
           <div className="wrap relative"><div className="card mx-auto max-w-xl text-center">

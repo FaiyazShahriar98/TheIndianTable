@@ -29,6 +29,19 @@ export function Fireworks({ count = BURSTS.length }: { count?: number }) {
   )
 }
 
+/** Balloons, ribbons, stars and gifts down both sides (cut from the client's mock-up). On desktop they stay
+ *  on screen while the guest scrolls the form; on phones they sit in the top corners. Decorative only. */
+export function PartySides() {
+  return (
+    <div className="party" aria-hidden="true">
+      <div className="party-view">
+        <img src="/nye/party-left.webp" alt="" width={318} height={846} loading="lazy" decoding="async" className="party-side party-left" />
+        <img src="/nye/party-right.webp" alt="" width={306} height={846} loading="lazy" decoding="async" className="party-side party-right" />
+      </div>
+    </div>
+  )
+}
+
 const MIDNIGHT = Date.UTC(2027, 0, 1) // the UK is on GMT in winter
 
 /** Live countdown to midnight on New Year's Eve. */

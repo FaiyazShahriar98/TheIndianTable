@@ -161,3 +161,19 @@
 }
 
 .nye .err { color: #FFB4AB; }
+
+/* Party decoration beside the New Year's Eve booking form. The section uses the artwork's own dark ground so the
+   cut-outs blend in, and its cards are near-solid so nothing shows through the form. */
+.nye .on-dark.nye-party { background: #04110F; }
+.nye .nye-party .card { background: rgb(4 18 15 / 0.95); }
+.party { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.party-side { position: absolute; top: 0; width: 130px; height: 210px; object-fit: cover; }
+.party-left { left: 0; object-position: left top; }
+.party-right { right: 0; object-position: right top; }
+@media (min-width: 1024px) {
+  .party-view { position: sticky; top: 65px; height: calc(100vh - 65px); max-height: 100%; }
+  /* Never wider than the artwork's own shape, so neither the fireworks at the top nor the gifts get cropped. */
+  .party-side { height: 100%; width: min(380px, calc((100vh - 65px) * 0.376), max(190px, calc((100vw - 1200px) / 2 + 40px))); }
+  .party-left { object-position: left bottom; }
+  .party-right { object-position: right bottom; }
+}
