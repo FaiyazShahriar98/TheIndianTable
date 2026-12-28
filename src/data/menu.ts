@@ -11,11 +11,11 @@ export type Tier = {
 
 export const TIERS: Tier[] = [
   {
-    id: 'classic', name: 'Classic Table', price: '£14.95', tag: 'The Familiar Favourites',
+    id: 'classic', name: 'Classic Table', price: '£15.95', tag: 'The Familiar Favourites',
     points: ['Poppadoms & Chutney', { main: 'Classic Starter and Classic Curry', sub: 'Chicken or Mixed Vegetables' }, 'Boiled Basmati Rice, Pilau Rice, Chips, Plain Naan or Chapati', 'Classic Dessert'],
   },
   {
-    id: 'signature', name: 'Signature Table', price: '£18.95', tag: 'More Choice. More Distinctive Flavour.', featured: true,
+    id: 'signature', name: 'Signature Table', price: '£19.95', tag: 'More Choice. More Distinctive Flavour.', featured: true,
     points: ['Poppadoms & Chutney', 'Classic or Signature Starter', { main: 'Classic or Signature Main, including Biryani and Chicken Shashlik', sub: 'Chicken, Chicken Tikka, Lamb, Paneer or Mixed Vegetables' }, 'Any Signature or Classic Rice, Chips or Bread', 'Any Signature Dessert'],
   },
   {
@@ -62,7 +62,7 @@ export const ORDER_DISHES: Dish[] = [
   ...COOLERS.map((n, i) => ({ id: `c${i}`, name: n, cat: 'Drinks', price: 4.95, img: 'drink' as const })),
 ]
 
-export const PRICES = { classic: 14.95, signature: 18.95, grand: 25.95, little: 9.95, family: 59.95 } as const
+export const PRICES = { classic: 15.95, signature: 19.95, grand: 25.95, little: 9.95, family: 49.95 } as const
 export type TableChoice = '' | 'classic' | 'signature' | 'grand' | 'family' | 'alacarte'
 const gbp = (n: number) => `£${n.toFixed(2)}`
 export const TABLE_CHOICES: { id: TableChoice; label: string; sub: string }[] = [

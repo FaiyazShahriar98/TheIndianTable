@@ -168,7 +168,7 @@ export default function Home() {
           <Reveal>
             <p className="eyebrow mb-4">Family Table</p>
             <h2>Different favourites. One table. One clear family price.</h2>
-            <p className="price mt-4 font-display text-price text-gold"><CountUp to={59.95} /></p>
+            <p className="price mt-4 font-display text-price text-gold"><CountUp to={49.95} /></p>
             <ul className="dash mt-6 space-y-2">
               {['Two Signature Table feasts', 'Two Little Table feasts', 'One family fruit-cooler pitcher'].map(p => <li key={p}>{p}</li>)}
             </ul>

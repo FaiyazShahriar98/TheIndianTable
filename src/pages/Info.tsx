@@ -80,7 +80,7 @@ export function BringToCar() {
 }
 
 export function Family() {
-  useSEO('Family Indian Restaurant Preston', 'Everyone has a place at our table. Family Table £59.95 and Little Table £9.95 at The Indian Table, Higher Walton, Preston.')
+  useSEO('Family Indian Restaurant Preston', 'Everyone has a place at our table. Family Table £49.95 and Little Table £9.95 at The Indian Table, Higher Walton, Preston.')
   return (
     <>
       <PageHero bg="dining" eyebrow="Family dining" title="Everyone has a place at our table" copy="Familiar choices for children, broader choices for adults and one relaxed table for the whole family.">
@@ -91,7 +91,7 @@ export function Family() {
           <Reveal>
             <article className="on-dark h-full rounded-card bg-brand p-8 text-page md:p-10">
               <p className="eyebrow mb-2">Family Table</p>
-              <p className="price font-display text-price text-gold">£59.95</p>
+              <p className="price font-display text-price text-gold">£49.95</p>
               <ul className="dash mt-6 space-y-2">{['Two Signature Table feasts', 'Two Little Table feasts', 'One family fruit-cooler pitcher'].map(p => <li key={p}>{p}</li>)}</ul>
               <p className="mt-6 text-page/85">Different favourites. One table. One clear family price.</p>
             </article>

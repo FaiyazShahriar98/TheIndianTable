@@ -54,7 +54,7 @@ export function FixedPrice() {
       </section>
       <section className="section bg-sunken pt-16">
         <Stagger className="wrap grid gap-4 md:grid-cols-3">
-          {[['/family', 'Family Table', '£59.95', 'Two Signature, two Little Table and a family fruit-cooler pitcher.'], ['/family', 'Little Table', '£9.95', 'A complete choice for children aged 11 and under.'], ['/drinks', 'Signature Coolers', '£4.95 each', 'Bold, refreshing and completely alcohol-free.']].map(([to, t, p, c]) => (
+          {[['/family', 'Family Table', '£49.95', 'Two Signature, two Little Table and a family fruit-cooler pitcher.'], ['/family', 'Little Table', '£9.95', 'A complete choice for children aged 11 and under.'], ['/drinks', 'Signature Coolers', '£4.95 each', 'Bold, refreshing and completely alcohol-free.']].map(([to, t, p, c]) => (
             <Item key={t}><Link to={to} className="card block h-full transition-colors hover:border-gold"><h3>{t}</h3><p className="price mt-2 text-lead text-gold-text">{p}</p><p className="mt-2 text-small">{c}</p></Link></Item>
           ))}
         </Stagger>
